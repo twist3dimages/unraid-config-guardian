@@ -64,7 +64,7 @@ jobs:
     - name: Extract metadata (develop)
       id: meta_develop
       if: github.ref == 'refs/heads/develop'
-      uses: docker/metadata-action@v5
+      uses: docker/metadata-action@v6
       with:
         images: ${{ env.DOCKER_IMAGE }}
         tags: |
@@ -73,7 +73,7 @@ jobs:
     - name: Extract metadata (release tag)
       id: meta_release
       if: startsWith(github.ref, 'refs/tags/v')
-      uses: docker/metadata-action@v5
+      uses: docker/metadata-action@v6
       with:
         images: ${{ env.DOCKER_IMAGE }}
         tags: |
